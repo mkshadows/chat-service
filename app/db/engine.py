@@ -4,8 +4,11 @@ from sqlalchemy.ext.asyncio import AsyncEngine, create_async_engine
 
 from app.core.logging import get_logger
 from app.core.settings import settings
+from app.db.utils import ensure_sqlite_directory
 
 logger = get_logger(__name__)
+
+ensure_sqlite_directory(settings.database_url)
 
 # Create async engine
 engine: AsyncEngine = create_async_engine(
@@ -21,6 +24,7 @@ async def init_db() -> None:
     Note: In production, use Alembic migrations instead.
     """
     from app.db.base import Base
+    import app.models  # noqa: F401
     
     async with engine.begin() as conn:
         # In production, use Alembic migrations
