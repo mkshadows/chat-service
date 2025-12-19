@@ -3,7 +3,7 @@ import datetime as dt
 from sqlalchemy import Select, and_, or_, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.models.message import Message
+from app.models import Message
 
 
 class MessageRepo:

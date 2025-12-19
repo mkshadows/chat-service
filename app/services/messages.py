@@ -10,7 +10,7 @@ from app.core.constants import (
     STATUS_CODE_MAP,
 )
 from app.core.settings import settings
-from app.models.message import Message
+from app.models import Message
 from app.repos.conversations import ConversationRepo
 from app.repos.messages import MessageRepo
 from app.repos.users import UserRepo

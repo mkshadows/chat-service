@@ -1,8 +1,7 @@
 from sqlalchemy import Select, exists, func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.models.conversation import Conversation
-from app.models.conversation_member import ConversationMember
+from app.models import Conversation, ConversationMember
 
 
 class ConversationRepo:
