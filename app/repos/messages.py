@@ -1,7 +1,3 @@
-"""Message repository (data access)."""
-
-from __future__ import annotations
-
 import datetime as dt
 
 from sqlalchemy import Select, and_, or_, select

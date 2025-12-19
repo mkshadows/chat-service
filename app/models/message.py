@@ -1,7 +1,3 @@
-"""Message model."""
-
-from __future__ import annotations
-
 import datetime as dt
 from typing import TYPE_CHECKING
 
@@ -39,5 +35,5 @@ class Message(Base):
         nullable=False,
     )
 
-    conversation: Mapped[Conversation] = relationship(back_populates="messages")
-    sender: Mapped[User] = relationship(back_populates="sent_messages")
+    conversation: Mapped["Conversation"] = relationship(back_populates="messages")
+    sender: Mapped["User"] = relationship(back_populates="sent_messages")

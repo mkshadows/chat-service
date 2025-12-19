@@ -1,7 +1,3 @@
-"""Conversation membership model."""
-
-from __future__ import annotations
-
 import datetime as dt
 from typing import TYPE_CHECKING
 
@@ -34,5 +30,5 @@ class ConversationMember(Base):
         nullable=False,
     )
 
-    conversation: Mapped[Conversation] = relationship(back_populates="members")
-    user: Mapped[User] = relationship(back_populates="memberships")
+    conversation: Mapped["Conversation"] = relationship(back_populates="members")
+    user: Mapped["User"] = relationship(back_populates="memberships")

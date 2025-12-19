@@ -1,7 +1,3 @@
-"""Conversation model."""
-
-from __future__ import annotations
-
 import datetime as dt
 from typing import TYPE_CHECKING
 
@@ -26,11 +22,11 @@ class Conversation(Base):
         nullable=False,
     )
 
-    members: Mapped[list[ConversationMember]] = relationship(
+    members: Mapped[list["ConversationMember"]] = relationship(
         back_populates="conversation",
         cascade="all, delete-orphan",
     )
-    messages: Mapped[list[Message]] = relationship(
+    messages: Mapped[list["Message"]] = relationship(
         back_populates="conversation",
         cascade="all, delete-orphan",
     )

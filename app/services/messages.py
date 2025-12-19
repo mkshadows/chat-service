@@ -1,7 +1,3 @@
-"""Message business logic."""
-
-from __future__ import annotations
-
 import datetime as dt
 from uuid import uuid4
 
@@ -28,7 +24,6 @@ class MessageService:
 
     @staticmethod
     def _parse_cursor(cursor: str) -> tuple[dt.datetime, str | None]:
-        """Parse a cursor of the form `<iso_datetime>|<message_id>`."""
         created_at_raw, sep, message_id = cursor.partition("|")
         if not sep:
             message_id = None
@@ -64,7 +59,6 @@ class MessageService:
     async def send_message(self, sender_id: str, conversation_id: str, content: str) -> Message:
         await self._users.ensure_exists(sender_id)
 
-        # Avoid leaking whether the conversation exists.
         if not await self._conversations.is_member(conversation_id, sender_id):
             raise HTTPException(
                 status_code=STATUS_CODE_MAP[ERROR_NOT_FOUND],
@@ -87,7 +81,6 @@ class MessageService:
         limit: int | None,
         cursor: str | None,
     ) -> tuple[list[Message], str | None]:
-        # Avoid leaking whether the conversation exists.
         if not await self._conversations.is_member(conversation_id, current_user_id):
             raise HTTPException(
                 status_code=STATUS_CODE_MAP[ERROR_NOT_FOUND],

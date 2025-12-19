@@ -1,5 +1,3 @@
-"""Auth-related schemas."""
-
 from pydantic import BaseModel
 
 

@@ -1,7 +1,3 @@
-"""Conversation business logic."""
-
-from __future__ import annotations
-
 from uuid import uuid4
 
 from fastapi import HTTPException
@@ -71,7 +67,6 @@ class ConversationService:
         conversation = Conversation(id=str(uuid4()), type=conversation_type)
         await self._conversations.create(conversation)
 
-        # Ensure all referenced users exist (best-effort local cache)
         for user_id in member_set:
             await self._users.ensure_exists(user_id)
             await self._conversations.add_member(conversation.id, user_id)

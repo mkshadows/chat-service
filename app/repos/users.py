@@ -1,7 +1,3 @@
-"""User repository (data access)."""
-
-from __future__ import annotations
-
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.models.user import User

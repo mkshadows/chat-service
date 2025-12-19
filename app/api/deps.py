@@ -1,7 +1,3 @@
-"""Shared FastAPI dependencies."""
-
-from __future__ import annotations
-
 from functools import lru_cache
 
 import jwt
@@ -22,18 +18,23 @@ def _jwt_verification_key() -> str:
 
 
 def get_current_user(authorization: str | None = Header(default=None)) -> CurrentUser:
-    """Validate a Bearer JWT and return the current user identity."""
     if not authorization:
         raise HTTPException(
             status_code=STATUS_CODE_MAP[ERROR_UNAUTHORIZED],
-            detail={"error": ERROR_UNAUTHORIZED, "message": "Missing Authorization header"},
+            detail={
+                "error": ERROR_UNAUTHORIZED,
+                "message": "Missing Authorization header",
+            },
         )
 
     scheme, _, token = authorization.partition(" ")
     if scheme.lower() != "bearer" or not token:
         raise HTTPException(
             status_code=STATUS_CODE_MAP[ERROR_UNAUTHORIZED],
-            detail={"error": ERROR_UNAUTHORIZED, "message": "Invalid Authorization header"},
+            detail={
+                "error": ERROR_UNAUTHORIZED,
+                "message": "Invalid Authorization header",
+            },
         )
 
     try:
@@ -52,7 +53,10 @@ def get_current_user(authorization: str | None = Header(default=None)) -> Curren
     if not subject:
         raise HTTPException(
             status_code=STATUS_CODE_MAP[ERROR_UNAUTHORIZED],
-            detail={"error": ERROR_UNAUTHORIZED, "message": "Token missing `sub` claim"},
+            detail={
+                "error": ERROR_UNAUTHORIZED,
+                "message": "Token missing `sub` claim",
+            },
         )
 
     username = payload.get("username") or payload.get("email")

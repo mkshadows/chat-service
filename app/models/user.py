@@ -1,7 +1,3 @@
-"""User model (minimal local representation)."""
-
-from __future__ import annotations
-
 import datetime as dt
 from typing import TYPE_CHECKING
 
@@ -26,8 +22,8 @@ class User(Base):
         nullable=False,
     )
 
-    memberships: Mapped[list[ConversationMember]] = relationship(
+    memberships: Mapped[list["ConversationMember"]] = relationship(
         back_populates="user",
         cascade="all, delete-orphan",
     )
-    sent_messages: Mapped[list[Message]] = relationship(back_populates="sender")
+    sent_messages: Mapped[list["Message"]] = relationship(back_populates="sender")

@@ -1,7 +1,3 @@
-"""Conversation repository (data access)."""
-
-from __future__ import annotations
-
 from sqlalchemy import Select, exists, func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
