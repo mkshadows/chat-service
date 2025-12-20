@@ -1,8 +1,10 @@
 from fastapi import APIRouter, Depends, status
 
 from app.api.deps import get_current_user
+from app.core.constants import SSE_EVENT_MESSAGE_NEW
 from app.core.logging import get_logger
 from app.db.session import DBSession
+from app.realtime import event_manager
 from app.repos.conversations import ConversationRepo
 from app.repos.messages import MessageRepo
 from app.repos.users import UserRepo
@@ -38,6 +40,18 @@ async def send_message(
 ):
     svc, conv_repo = message_service(db)
     message = await svc.send_message(user.id, conversation_id, payload.content)
+    try:
+        members = await conv_repo.list_member_ids(conversation_id)
+        event_payload = {
+            "type": SSE_EVENT_MESSAGE_NEW,
+            "conversation_id": conversation_id,
+            "data": serialize_message(message).model_dump(),
+            "timestamp": message.created_at.isoformat(),
+        }
+        await event_manager.publish(members, event_payload)
+    except Exception as exc:  # noqa: BLE001
+        logger.warning("Failed to publish message event: %s", exc, exc_info=True)
+
     return serialize_message(message)
 
 
