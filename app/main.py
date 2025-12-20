@@ -7,6 +7,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 
+from app.api.v1 import router as api_v1_router
 from app.core.constants import ERROR_INTERNAL, STATUS_CODE_MAP
 from app.core.logging import get_logger, setup_logging
 from app.core.settings import settings
@@ -99,10 +100,4 @@ async def global_exception_handler(request, exc: Exception):
     )
 
 
-# Import and include routers (will add later)
-# from app.api import conversations, messages, events
-# app.include_router(
-#     conversations.router,
-#     prefix=settings.api_v1_prefix,
-#     tags=["Conversations"],
-# )
+app.include_router(api_v1_router, prefix=settings.api_v1_prefix)
