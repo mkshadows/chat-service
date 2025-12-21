@@ -220,3 +220,13 @@ See [LICENSE](./LICENSE) file for details.
 ## Contact
 
 For questions or feedback, please open an issue on GitHub.
+
+## Run & Test
+
+- Local dev: `uv run uvicorn app.main:app --reload`
+- Migrations: `uv run alembic upgrade head`
+- Tests: `uv run pytest`
+
+## Docker
+
+- Compose: `docker-compose up --build` (includes Redis)
