@@ -12,6 +12,7 @@ dependencies = [
     "pydantic-settings>=2.12.0",
     "pyjwt>=2.10.1",
     "sqlalchemy>=2.0.45",
+    "redis>=5.0.7",
     "uvicorn>=0.38.0",
 ]
 
